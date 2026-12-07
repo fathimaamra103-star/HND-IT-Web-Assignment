@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Sri Lanka Hiking & Mountain Explorer | Sprint 1: UI Foundation, Design Tokens, Navbar & Hero Section</title>
+  <meta name="description" content="Discover popular hiking destinations and mountain areas in Sri Lanka - Sprint 1: UI Foundation, Design Tokens, Navbar & Hero Section." />
+  
+  <!-- Academic Attribution -->
+  <meta name="author" content="Ishak Fathima Amra  (SAM/IT/2026/F/070) - HNDIT SLIATE" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Sprint Stylesheet -->
+  <style>
+    /* ==========================================================================
+   Sri Lanka Hiking & Mountain Explorer - Stylesheet
+   Modern, Clean, Mobile-First, Responsive Design
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Variables & Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette - Sri Lankan Nature & Highlands */
+  --primary: #124e3f;
+  --primary-light: #1b735d;
+  --primary-dark: #0a2d24;
+  --primary-gradient: linear-gradient(135deg, #0d382d 0%, #165b46 50%, #208a6b 100%);
+  --hero-gradient: linear-gradient(180deg, rgba(7, 24, 19, 0.75) 0%, rgba(10, 38, 30, 0.85) 60%, #0d261f 100%);
+  
+  --accent: #e59834;
+  --accent-hover: #cf8422;
+  --accent-light: #fef3e2;
+  
+  --secondary: #2563eb;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* Neutral Shades */
+  --bg-page: #f8faf9;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f1f5f3;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-subtle: #edf2ee;
+
+  /* Typography */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shadows / Depth */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 35px -10px rgba(18, 78, 63, 0.15);
+  --shadow-glow: 0 0 25px rgba(229, 152, 52, 0.25);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 72px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Base Setup
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--primary-dark);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Bar (Sticky & Glassmorphism)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: rgba(10, 38, 30, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+  transition: all var(--transition-normal);
+}
+
+.site-header.scrolled {
+  background: rgba(7, 24, 19, 0.97);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  height: 64px;
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.nav-brand i {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.nav-brand span {
+  color: var(--accent);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.nav-link {
+  color: #e2e8f0;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 0.4rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-cta-btn {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 14px rgba(229, 152, 52, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.nav-cta-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(229, 152, 52, 0.45);
+}
+
+.mobile-toggle {
+  display: none;
+  color: #ffffff;
+  font-size: 1.4rem;
+  padding: 0.5rem;
+}
+
+/* Nav Backdrop Overlay */
+.nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.nav-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.nav-open {
+  overflow: hidden !important;
+}
+
+.mobile-nav-cta {
+  display: none;
+}
+
+/* Top Peaks (Featured Summits) Section Classes */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 1.5rem;
+}
+
+.featured-card {
+  background: var(--bg-card-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.featured-card-img-wrap {
+  height: 200px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #1e293b;
+}
+
+.featured-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.featured-card:hover .featured-card-img {
+  transform: scale(1.06);
+}
+
+.featured-card-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-card-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+.featured-card-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-dark);
+}
+
+.featured-card-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  flex: 1;
+  line-height: 1.55;
+}
+
+.featured-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.75rem;
+}
+
+.featured-diff-badge.hard { color: #ef4444; }
+.featured-diff-badge.moderate { color: #f59e0b; }
+.featured-diff-badge.easy { color: #10b981; }
+
+.hero-search-select-group {
+  flex: 0 1 180px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: 92vh;
+  padding-top: calc(var(--header-height) + 2rem);
+  padding-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  background-image: 
+    var(--hero-gradient),
+    url('https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=2000&q=85');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+.hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, #ffffff 40%, #fde68a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: #cbd5e1;
+  max-width: 680px;
+  margin: 0 auto 2.5rem auto;
+  font-weight: 400;
+}
+
+/* Hero Quick Search Box */
+.hero-search-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-xl);
+  padding: 0.75rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 760px;
+  margin: 0 auto 3rem auto;
+  text-align: left;
+}
+
+.search-input-group {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: #f8fafc;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  transition: border-color var(--transition-fast);
+}
+
+.search-input-group:focus-within {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.search-input-group i {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.search-input-group input,
+.search-input-group select {
+  width: 100%;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.search-input-group input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.hero-search-btn {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.hero-search-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* Hero Stats Counter */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.5rem;
+  backdrop-filter: blur(6px);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fde047;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Section Common Styles
+   -------------------------------------------------------------------------- */
+.section-padding {
+  padding: 5rem 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem auto;
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #092019;
+  color: #94a3b8;
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.footer-brand i {
+  color: var(--accent);
+}
+
+.footer-brand span {
+  color: var(--accent);
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  max-width: 380px;
+  margin-bottom: 1.25rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background var(--transition-fast);
+}
+
+.social-link:hover {
+  background: var(--accent);
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Student Developer Attribution Card (Footer)
+   -------------------------------------------------------------------------- */
+.footer-developer-card {
+  background: #0c201a;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 20px;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 3rem;
+  max-width: 580px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.developer-tag {
+  color: var(--accent, #e59834);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.developer-name {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.85rem;
+  line-height: 1.2;
+}
+
+.developer-info {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 0.35rem;
+}
+
+.developer-badge-wrap {
+  margin-top: 1.25rem;
+}
+
+.academic-year-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.08);
+  color: #10b981;
+  border: 1px solid #059669;
+  border-radius: var(--radius-full, 9999px);
+  padding: 0.42rem 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.footer-credit strong {
+  color: #fde047;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Back to Top Floating Button
+   -------------------------------------------------------------------------- */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+  z-index: 990;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Media Queries - Comprehensive Mobile-First & Adaptive Breakpoints
+   -------------------------------------------------------------------------- */
+
+/* Large Tablets & Small Laptops (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .destinations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .footer-top {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer-top > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Medium Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 500px;
+  }
+  .map-explorer-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .map-sidebar {
+    height: 260px;
+  }
+  .map-view-column {
+    height: 440px;
+  }
+  .safety-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Mobile & Small Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .section-padding {
+    padding: 3.25rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Sticky Navigation Header & Mobile Drawer */
+  .site-header {
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-size: 1.25rem;
+    gap: 0.5rem;
+  }
+
+  .nav-brand i {
+    font-size: 1.35rem;
+  }
+
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 1.25rem;
+    transition: all var(--transition-fast);
+  }
+
+  .mobile-toggle:hover,
+  .mobile-toggle:active {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #092019;
+    flex-direction: column;
+    padding: 1.25rem 1rem 1.75rem 1rem;
+    gap: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    max-height: calc(100vh - 64px);
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: 1000;
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    border: 1px solid transparent;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fde047;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-nav-cta {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .mobile-cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    min-height: auto;
+    padding-top: calc(64px + 2rem);
+    padding-bottom: 3.5rem;
+    background-attachment: scroll !important; /* Critical fix for mobile iOS/Android lag & zoom */
+  }
+
+  .hero-pill {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .hero-search-card {
+    flex-direction: column;
+    padding: 0.85rem;
+    border-radius: var(--radius-lg);
+    gap: 0.65rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .search-input-group,
+  .hero-search-select-group {
+    flex: 1 1 100% !important;
+    width: 100%;
+  }
+
+  .search-input-group input,
+  .search-input-group select {
+    font-size: 16px; /* Prevents iOS auto-zoom on focus */
+    min-height: 42px;
+  }
+
+  .hero-search-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85rem 1.25rem;
+    font-size: 1rem;
+    min-height: 46px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .stat-item {
+    padding: 0.75rem 0.4rem;
+  }
+
+  .stat-number {
+    font-size: 1.45rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  /* Featured Highlights */
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .featured-card-body {
+    padding: 1.25rem;
+  }
+
+  /* Catalog & Filter Bar */
+  .filter-bar-wrapper {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .catalog-search-box {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .catalog-search-box input {
+    font-size: 16px; /* Prevents iOS auto-zoom */
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+  }
+
+  .filter-controls-right {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .select-control {
+    width: 100%;
+    font-size: 16px;
+    padding: 0.7rem 0.9rem;
+    min-height: 44px;
+  }
+
+  .difficulty-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.75rem 0.2rem 0.5rem 0.2rem;
+    gap: 0.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .difficulty-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-label {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .diff-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .catalog-status-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Destination Cards Grid */
+  .destinations-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .card-image-wrap {
+    height: 195px;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .card-tagline {
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-specs {
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-view-btn {
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+
+  .card-map-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .card-fav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Google Maps Section - Mobile Swipeable Trails */
+  .map-explorer-wrapper {
+    grid-template-columns: 1fr;
+    border-radius: var(--radius-lg);
+  }
+
+  .map-sidebar {
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .map-sidebar-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .map-sidebar-header h4 {
+    font-size: 0.95rem;
+  }
+
+  .map-sidebar-header p {
+    font-size: 0.75rem;
+  }
+
+  .map-trail-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    scrollbar-width: thin;
+  }
+
+  .map-trail-item {
+    flex: 0 0 auto;
+    min-width: 220px;
+    max-width: 260px;
+    scroll-snap-align: start;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    padding: 0.7rem 0.85rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .map-trail-item.active {
+    border-color: var(--primary);
+    background: rgba(18, 78, 63, 0.08);
+    border-left: 4px solid var(--primary);
+  }
+
+  .map-trail-name {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .map-view-column {
+    height: auto;
+    min-height: 380px;
+  }
+
+  .map-view-header {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .map-view-title-group h3 {
+    font-size: 1.05rem;
+  }
+
+  .map-view-coords {
+    font-size: 0.78rem;
+    word-break: break-all;
+  }
+
+  .map-header-actions {
+    width: 100%;
+  }
+
+  .map-directions-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+
+  .map-iframe-container {
+    height: 300px;
+    min-height: 280px;
+  }
+
+  /* Safety Guide & Emergency Section */
+  .safety-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .safety-card {
+    padding: 1.25rem;
+    gap: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .safety-icon-wrap {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  .safety-info h4 {
+    font-size: 1.02rem;
+  }
+
+  .safety-info p {
+    font-size: 0.88rem;
+  }
+
+  .emergency-banner {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-lg);
+    gap: 1.25rem;
+  }
+
+  .emergency-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .emergency-content p {
+    font-size: 0.88rem;
+  }
+
+  .emergency-numbers {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .emergency-pill {
+    width: 100%;
+    padding: 0.75rem 1.1rem;
+    font-size: 0.92rem;
+    justify-content: flex-start;
+    text-decoration: none;
+    color: #ffffff;
+    min-height: 44px;
+  }
+
+  /* Packing Checklist */
+  .packing-container {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .checklist-progress-wrap {
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-meta {
+    font-size: 0.88rem;
+  }
+
+  .checklist-items-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .checklist-item {
+    padding: 0.85rem;
+    min-height: 48px;
+    gap: 0.75rem;
+  }
+
+  .checklist-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .custom-checkbox {
+    width: 22px;
+    height: 22px;
+    margin-top: 0.1rem;
+  }
+
+  .checklist-actions {
+    justify-content: center;
+  }
+
+  .checklist-actions .reset-filters-btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  /* FAQ Section */
+  .faq-question {
+    padding: 1rem 1.15rem;
+    font-size: 0.98rem;
+    gap: 0.75rem;
+  }
+
+  .faq-answer {
+    padding: 0 1.15rem;
+  }
+
+  .faq-answer p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    padding-bottom: 1rem;
+  }
+
+  /* Modal Trail Guide */
+  .modal-overlay {
+    padding: 0.5rem;
+    align-items: flex-end;
+  }
+
+  .modal-container {
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-md) var(--radius-md);
+    margin-bottom: 0;
+  }
+
+  .modal-close-btn {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+
+  .modal-banner {
+    height: 190px;
+  }
+
+  .modal-banner-overlay {
+    padding: 1rem;
+  }
+
+  .modal-title {
+    font-size: 1.35rem;
+  }
+
+  .modal-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .modal-body {
+    padding: 1.25rem 1rem;
+  }
+
+  .modal-metrics-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric-label {
+    font-size: 0.7rem;
+  }
+
+  .metric-value {
+    font-size: 0.92rem;
+  }
+
+  .modal-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-section-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .modal-description {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .highlights-list li {
+    font-size: 0.9rem;
+    padding-left: 1.5rem;
+  }
+
+  .trail-guide-box,
+  .tips-alert {
+    padding: 1rem;
+  }
+
+  .trail-guide-item,
+  .tips-alert li {
+    font-size: 0.88rem;
+  }
+
+  .modal-map-card iframe {
+    height: 220px;
+  }
+
+  .modal-map-bar {
+    padding: 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .modal-map-coords {
+    font-size: 0.78rem;
+  }
+
+  .modal-footer {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+  }
+
+  .modal-footer-close-btn {
+    width: 100%;
+    background: var(--bg-card-subtle);
+    color: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.25rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all var(--transition-fast);
+  }
+
+  .modal-footer-close-btn:hover,
+  .modal-footer-close-btn:active {
+    background: #e2e8f0;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-developer-card {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .developer-name {
+    font-size: 1.45rem;
+  }
+
+  .developer-info {
+    font-size: 0.88rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .footer-credit {
+    justify-content: center;
+  }
+
+  /* Back to Top Button */
+  .back-to-top {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
+
+/* Very Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-pill {
+    white-space: normal;
+    text-align: center;
+    font-size: 0.72rem;
+  }
+
+  .hero-stats {
+    gap: 0.5rem;
+  }
+
+  .stat-item {
+    padding: 0.65rem 0.25rem;
+  }
+
+  .stat-number {
+    font-size: 1.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .filter-controls-right {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-overlay {
+    padding: 0;
+  }
+
+  .modal-container {
+    max-height: 95vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .modal-metrics-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-pill {
+    font-size: 0.88rem;
+    padding: 0.7rem 0.9rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#hero" class="nav-brand" aria-label="LankaPeaks Homepage">
+        <i class="fa-solid fa-mountain-sun"></i>
+        <span>Lanka</span>Peaks
+        <span style="font-size: 0.65rem; background: var(--accent); color: #0a2d24; font-weight: 800; padding: 2px 8px; border-radius: 9999px; vertical-align: middle; margin-left: 6px; letter-spacing: 0.05em;">SPRINT 1</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="#hero" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="nav-item"><a href="#featured" class="nav-link"><i class="fa-solid fa-fire"></i> Highlights</a></li>
+          <li class="nav-item"><a href="#about-dev" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Developer</a></li>
+          <li class="nav-item">
+            <a href="#featured" class="nav-cta-btn">
+              <i class="fa-solid fa-compass"></i> Explore Peaks
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Slide-In Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileDrawer">
+      <div class="mobile-nav-header">
+        <div class="nav-brand">
+          <i class="fa-solid fa-mountain-sun"></i>
+          <span>Lanka</span>Peaks
+        </div>
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#hero" class="mobile-nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="#featured" class="mobile-nav-link"><i class="fa-solid fa-fire"></i> Highlights</a></li>
+        <li><a href="#about-dev" class="mobile-nav-link"><i class="fa-solid fa-graduation-cap"></i> Developer</a></li>
+      </ul>
+    </div>
+    <!-- Mobile Menu Backdrop -->
+    <div class="nav-backdrop" id="navBackdrop"></div>
+  </header>
+<section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <i class="fa-solid fa-leaf"></i> Ceylon Highlands & Mountain Trails
+        </div>
+        <h1 class="hero-title">
+          Explore the Majestic Peaks & Trails of <span>Sri Lanka</span>
+        </h1>
+        <p class="hero-subtitle">
+          Your ultimate visitor guide to the emerald highlands, misty summits, ancient sacred peaks, and breathtaking viewpoints of the teardrop island.
+        </p>
+
+        <!-- Hero Quick Search Card -->
+        <div class="hero-search-card">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="heroSearchInput" placeholder="Search destination (e.g., Adam's Peak, Ella...)" />
+          </div>
+
+          <div class="search-input-group hero-search-select-group">
+            <i class="fa-solid fa-sliders"></i>
+            <select id="heroDifficultySelect" aria-label="Select trail difficulty">
+              <option value="all">All Difficulties</option>
+              <option value="easy">Easy</option>
+              <option value="moderate">Moderate</option>
+              <option value="hard">Strenuous</option>
+            </select>
+          </div>
+
+          <button class="hero-search-btn" id="heroSearchBtn">
+            <i class="fa-solid fa-location-arrow"></i>
+            <span>Search Trails</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats Counter -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">12+</span>
+            <span class="stat-label">Iconic Peaks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">8+</span>
+            <span class="stat-label">Highland Districts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Tourist Free Guide</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">UNESCO</span>
+            <span class="stat-label">World Heritage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section-padding" id="featured" style="background: #ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Must-Visit Summits</span>
+        <h2 class="section-title">Iconic Highlights of the Central Highlands</h2>
+        <p class="section-subtitle">
+          Whether you are chasing sunrise above cloud inversions or seeking ancient rock citadels, these three summits define Sri Lanka's mountain grandeur.
+        </p>
+      </div>
+
+      <div class="featured-grid">
+       
+        <div class="featured-card">
+          <div class="featured-card-img-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS55poETLn98DBNDlmYYEnkmTv72MwxVB4nVY5ogEKvBA&s=10" alt="Adam's Peak Sunrise" class="featured-card-img" loading="lazy" />
+          </div>
+          <div class="featured-card-body">
+            <div class="featured-card-tag">Sacred Pilgrimage</div>
+            <h3 class="featured-card-title">Adam's Peak (Sri Pada)</h3>
+            <p class="featured-card-desc">Climb 5,500 illuminated stairs beneath the stars to witness the legendary sacred shadow and golden sunrise over the central plateau.</p>
+            <div class="featured-card-footer">
+              <span class="featured-diff-badge hard"><i class="fa-solid fa-gauge-high"></i> Strenuous</span>
+            </div>
+          </div>
+        </div>
+
+      
+        <div class="featured-card">
+          <div class="featured-card-img-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDUKQraGVwYcMuaLyoSjVuHNTpQ0_EdC8CNYLAXzjpmw&s=10" alt="Pidurangala Rock view" class="featured-card-img" loading="lazy" />
+          </div>
+          <div class="featured-card-body">
+            <div class="featured-card-tag">Photography & Sunrise</div>
+            <h3 class="featured-card-title">Pidurangala Rock</h3>
+            <p class="featured-card-desc">A moderate boulder scramble offering the single greatest 360° panoramic vantage point directly overlooking the world-famous Sigiriya Lion Rock.</p>
+            <div class="featured-card-footer">
+              <span class="featured-diff-badge moderate"><i class="fa-solid fa-gauge-high"></i> Moderate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: World's End -->
+        <div class="featured-card">
+          <div class="featured-card-img-wrap">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdjQWzAU3Wfj5ccsiHGy4SRMVqPBTGkbItUCYIULQ7hg&s=10" alt="Horton Plains World's End" class="featured-card-img" loading="lazy" />
+          </div>
+          <div class="featured-card-body">
+            <div class="featured-card-tag">Highland Plateau</div>
+            <h3 class="featured-card-title">World's End & Horton Plains</h3>
+            <p class="featured-card-desc">Traverse high-altitude grasslands with roaming wild Sambar deer before reaching an astounding 870m sheer vertical abyss dropping into tea fields.</p>
+            <div class="featured-card-footer">
+              <span class="featured-diff-badge moderate"><i class="fa-solid fa-gauge-high"></i> Moderate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <i class="fa-solid fa-mountain-sun"></i>
+            <span>Lanka</span>Peaks
+          </div>
+          <p class="footer-desc">
+            A frontend-only Sri Lanka Hiking and Mountain Explorer guide designed to help international tourists, backpackers, and nature enthusiasts discover the breathtaking peaks of Ceylon.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Hikes</h4>
+          <ul class="footer-links">
+            <li><a href="#destinations">Adam's Peak (Sri Pada)</a></li>
+            <li><a href="#destinations">Pidurangala Rock</a></li>
+            <li><a href="#destinations">Ella Rock</a></li>
+            <li><a href="#destinations">Little Adam's Peak</a></li>
+            <li><a href="#destinations">World's End (Horton Plains)</a></li>
+            <li><a href="#destinations">Knuckles Mountain Range</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visitor Information</h4>
+          <ul class="footer-links">
+            <li><a href="#map-section">Trailhead Google Maps</a></li>
+            <li><a href="#safety">Highland Weather</a></li>
+            <li><a href="#safety">Leech Protection Guide</a></li>
+            <li><a href="#safety">Cultural Etiquette</a></li>
+            <li><a href="#checklist">Packing Checklist</a></li>
+            <li><a href="#safety">Emergency Numbers</a></li>
+            <li><a href="#faq">Visitor FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Official Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.srilanka.travel" target="_blank" rel="noopener">Sri Lanka Tourism Board</a></li>
+            <li><a href="http://www.dwc.gov.lk" target="_blank" rel="noopener">Dept of Wildlife Conservation</a></li>
+            <li><a href="http://www.meteo.gov.lk" target="_blank" rel="noopener">Dept of Meteorology Sri Lanka</a></li>
+            <li><a href="http://www.railway.gov.lk" target="_blank" rel="noopener">Sri Lanka Railways</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Student Developer Attribution Card -->
+      <div class="footer-developer-card">
+        <div class="developer-tag">DESIGNED &amp; DEVELOPED BY</div>
+        <h3 class="developer-name">Ishak Fathima Amra </h3>
+        <p class="developer-info">Student ID: SAM/IT/2026/F/070</p>
+        <p class="developer-info">Higher National Diploma in Information Technology</p>
+        <p class="developer-info">SLIATE – ATI Sammanthurai</p>
+        <div class="developer-badge-wrap">
+          <span class="academic-year-badge">ACADEMIC YEAR 2026</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 LankaPeaks • Sri Lanka Hiking & Mountain Explorer.</div>
+        <div class="footer-credit">
+          Made by <strong>Ishak Fathima Amra </strong>
+        </div>
+        <div>
+          <span>Preserve Sri Lanka's pristine nature — Leave No Trace.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script>// Sri Lanka Hiking & Mountain Explorer - Sprint 1 Application Script
+// Author: Ishak Fathima Amra  (SAM/IT/2026/F/070) - HNDIT SLIATE
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Mobile Navigation & Scroll Handlers
+  const siteHeader = document.querySelector(".site-header");
+  const mobileToggle = document.getElementById("mobileToggle");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const mobileNavClose = document.getElementById("mobileNavClose");
+  const navBackdrop = document.getElementById("navBackdrop");
+  const backToTopBtn = document.getElementById("backToTop");
+
+  function openMobileNav() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.add("open");
+    navBackdrop?.classList.add("open");
+    document.body.style.overflow = "hidden";
+    mobileToggle?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMobileNav() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.remove("open");
+    navBackdrop?.classList.remove("open");
+    document.body.style.overflow = "";
+    mobileToggle?.setAttribute("aria-expanded", "false");
+  }
+
+  if (mobileToggle) {
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer?.classList.contains("open");
+      isOpen ? closeMobileNav() : openMobileNav();
+    });
+  }
+
+  if (mobileNavClose) mobileNavClose.addEventListener("click", closeMobileNav);
+  if (navBackdrop) navBackdrop.addEventListener("click", closeMobileNav);
+
+  document.querySelectorAll(".mobile-nav-link").forEach(link => {
+    link.addEventListener("click", closeMobileNav);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileDrawer?.classList.contains("open")) {
+      closeMobileNav();
+    }
+  });
+
+  // Sticky Header & Back-to-Top Toggle on Scroll
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    if (siteHeader) {
+      if (scrollY > 50) {
+        siteHeader.classList.add("scrolled");
+      } else {
+        siteHeader.classList.remove("scrolled");
+      }
+    }
+    if (backToTopBtn) {
+      if (scrollY > 400) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    }
+  });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+});
+</script>
+</body>
+</html>
